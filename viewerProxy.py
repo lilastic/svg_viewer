@@ -59,7 +59,9 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 self.send_response(upstream.status)
                 self.send_header('Content-Type', upstream.headers.get('Content-Type', 'application/json'))
                 self.end_headers()
-                self.copyfile(upstream, self.wfile)
+                # stream the archiver's reply to the browser
+                while chunk := upstream.read(64 * 1024):
+                    self.wfile.write(chunk)
 
 
 if __name__ == "__main__":
