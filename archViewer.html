@@ -30,6 +30,7 @@
               class="sidebar-search"
               type="text"
               placeholder="Search…"
+              title="Type a PV name to search for (* matches any name)"
               aria-label="Search PVs"
               autocomplete="off"
               spellcheck="false"
@@ -42,7 +43,15 @@
           </div>
           <div class="sidebar-status" id="pvSidebarStatus"></div>
           <div class="sidebar-list" id="pvSidebarList"></div>
-          <div class="sidebar-divider"></div>
+          <div
+            id="pvListsDivider"
+            class="sidebar-divider"
+            role="separator"
+            aria-orientation="horizontal"
+            aria-label="Resize the search and on plot lists"
+            title="Drag to resize the lists"
+            tabindex="0"
+          ></div>
           <div class="sidebar-section-header">
             <span class="sidebar-section-title">On Plot</span>
             <span class="sidebar-section-count" id="pvSelectedCount"></span>
@@ -63,6 +72,14 @@
               Remove
             </button>
           </div>
+          <div
+            id="pvSidebarResizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize the PV sidebar"
+            title="Drag to resize the sidebar"
+            tabindex="0"
+          ></div>
         </div>
 
         <div id="mainPanel">
@@ -177,31 +194,25 @@
                 title="Specify ranges for the Y axes"
                 data-icon="y-axes"
               ></button>
-              <button
-                class="action-btn"
-                id="actionFullscreen"
-                title="Fullscreen"
-                data-icon="fullscreen"
-              ></button>
             </div>
             <div id="actionButtons">
               <button
                 class="action-btn"
                 id="toolSavePng"
-                title="Export plot as a PNG"
+                title="Export PVs as a PNG file"
                 data-icon="camera"
               ></button>
               <button
                 class="action-btn"
                 id="actionExportCSV"
-                title="Export data as a CSV"
+                title="Export PVs as a CSV file"
                 data-icon="download"
               ></button>
               <button
                 class="action-btn"
-                id="actionLink"
-                title="Copy link to current view to clipboard"
-                data-icon="link"
+                id="actionExportCSStudio"
+                title="Export PVs as a PLT file (CS-Studio Data Browser)"
+                data-icon="csstudio"
               ></button>
               <button
                 class="action-btn"
@@ -211,11 +222,6 @@
                 data-icon="upload"
               ></button>
             </div>
-            <button
-              id="dateRangeBarToggle"
-              title="Unpin top bar"
-              data-icon="pin"
-            ></button>
             <script type="text/javascript">
               document.addEventListener("DOMContentLoaded", function () {
                 document
@@ -300,14 +306,11 @@
                   .getElementById("actionExportCSV")
                   .addEventListener("click", exportToCSV);
                 document
-                  .getElementById("actionLink")
-                  .addEventListener("click", copyLinkToClipboard);
+                  .getElementById("actionExportCSStudio")
+                  .addEventListener("click", exportToCSStudio);
                 document
                   .getElementById("actionYAxes")
                   .addEventListener("click", showYAxesRangeModal);
-                document
-                  .getElementById("actionFullscreen")
-                  .addEventListener("click", toggleFullscreen);
                 document
                   .getElementById("actionElog")
                   .addEventListener("click", showElogModal);
@@ -326,6 +329,14 @@
             </script>
           </div>
           <div id="archViewer"></div>
+          <button type="button" id="plotPlaceholder" class="plot-placeholder">
+            <span
+              class="plot-placeholder-icon"
+              data-icon="zoom"
+              aria-hidden="true"
+            ></span>
+            <span class="plot-placeholder-title">Search for a PV</span>
+          </button>
         </div>
       </div>
     </div>
